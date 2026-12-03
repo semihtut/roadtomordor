@@ -37,6 +37,7 @@ function Settings() {
           </div>
           <span className={`dot ${s.lastSync ? 'green' : 'grey'}`} />
         </div>
+        <LastCall />
         <Link href="/guide" className="btn ghost wide">{t('howToShortcut')}</Link>
       </section>
 
@@ -200,6 +201,21 @@ function CopyLink({ text, masked }) {
       >
         {copied ? '✓' : 'Copy'}
       </button>
+    </div>
+  );
+}
+
+/** What the server last received from a Shortcut (any walker), for troubleshooting. */
+function LastCall() {
+  const { data, t, lang, nameOf } = useApp();
+  const c = data.lastCall;
+  if (!c) return <p className="small call none">{t('lastCallNone')}</p>;
+  const w = data.walkers.find((x) => x.id === c.walker);
+  return (
+    <div className={`small call ${c.ok ? 'ok' : 'bad'}`}>
+      <p className="label">{t('lastCall', { when: fmtWhen(lang, c.at) })}{w ? ` · ${nameOf(w)}` : ''}</p>
+      <p>{c.ok ? c.message : `⚠ ${c.error}`}</p>
+      {!c.ok && c.steps !== undefined && <p className="muted">steps= “{c.steps}” · {c.method}</p>}
     </div>
   );
 }

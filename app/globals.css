@@ -199,3 +199,7 @@ text.other-name { fill: #bfe8c1; font-size: inherit; }
 .list.flat { padding: 0; border: 0; background: none; }
 .name-input { width: 150px; min-height: 36px; padding: 6px 10px; text-align: right; }
 .walker-link { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.call { border-radius: 10px; padding: 10px 12px; background: var(--ink2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.call.ok { border-color: #355c37; }
+.call.bad { border-color: #6b2a20; color: #ffb3a3; }
+.call.none { color: var(--muted); }
