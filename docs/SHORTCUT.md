@@ -7,7 +7,7 @@ with Safari. So the phone pushes the step count to our server, and the app reads
 
 The in-app guide (`/guide`) shows the owner's address with the key filled in.
 
-1. **Find Health Samples**: Type is Steps, **Start Date is Today** (without it, all-time samples are sent and fail the 200,000/day limit). With an Apple Watch, add the filter *Source is <iPhone>* to avoid double counting.
+1. **Find Health Samples** where **All** (not Any) of: Type is Steps, **Start Date is Today**, and no other filters (without it, all-time samples are sent and fail the 200,000/day limit). With an Apple Watch, add the filter *Source is <iPhone>* to avoid double counting.
 2. **Get Contents of URL**, Method GET (the default) or POST, no headers, no body:
    `https://<app>/api/steps?key=<JOURNEY_KEY>&format=text&steps=<Health Samples>`
    (add `&lang=ru` for Russian; every walker except the first adds `&walker=<id>`, and the in-app guide includes it).
