@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useApp } from '../../components/AppProvider.js';
-import { Gate, KeyForm } from '../../components/ui.js';
+import { CopyBox, Gate, KeyForm, useShortcutUrl } from '../../components/ui.js';
 import { fmtBig, fmtDate, fmtInt, fmtKm, fmtWhen } from '../../lib/i18n.js';
 import { FRODO_DAYS, todayKey } from '../../lib/journey.js';
 
@@ -37,6 +37,7 @@ function Settings() {
           </div>
           <span className={`dot ${s.lastSync ? 'green' : 'grey'}`} />
         </div>
+        <ShortcutAddress />
         <LastCall />
         <Link href="/guide" className="btn ghost wide">{t('howToShortcut')}</Link>
       </section>
@@ -179,7 +180,7 @@ function Walkers({ onError }) {
       {walkers.filter((w) => w.id !== me.id).map((w) => (
         <div key={w.id} className="walker-link">
           <p className="label">{t('setupLink', { name: nameOf(w) })}</p>
-          <CopyLink text={linkFor(w)} masked={key ? linkFor(w).replace(encodeURIComponent(key), '••••••') : linkFor(w)} />
+          <CopyBox text={linkFor(w)} masked={key ? linkFor(w).replace(encodeURIComponent(key), '••••••') : linkFor(w)} />
           <p className="muted small">{t('setupLinkNote', { name: nameOf(w) })}</p>
         </div>
       ))}
@@ -188,22 +189,6 @@ function Walkers({ onError }) {
   );
 }
 
-function CopyLink({ text, masked }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className="copy">
-      <code>{masked}</code>
-      <button
-        className="btn small"
-        onClick={async () => {
-          try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
-        }}
-      >
-        {copied ? '✓' : 'Copy'}
-      </button>
-    </div>
-  );
-}
 
 /** What the server last received from a Shortcut (any walker), for troubleshooting. */
 function LastCall() {
@@ -216,6 +201,18 @@ function LastCall() {
       <p className="label">{t('lastCall', { when: fmtWhen(lang, c.at) })}{w ? ` · ${nameOf(w)}` : ''}</p>
       <p>{c.ok ? c.message : `⚠ ${c.error}`}</p>
       {!c.ok && c.steps !== undefined && <p className="muted">steps= “{c.steps}” · {c.method}</p>}
+    </div>
+  );
+}
+
+function ShortcutAddress() {
+  const { t } = useApp();
+  const { url, masked } = useShortcutUrl();
+  return (
+    <div className="walker-link">
+      <p className="label">{t('guideAddress')}</p>
+      <CopyBox text={url} masked={masked} />
+      <p className="muted small">{t('guideAddressNote')}</p>
     </div>
   );
 }

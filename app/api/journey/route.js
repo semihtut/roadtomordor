@@ -5,7 +5,15 @@ import { authorized, unauthorized, json, keyRequired, keyCookie, readBody, walke
 
 export async function GET(request) {
   if (!authorized(request)) return unauthorized();
-  const res = json({ ...(await getAll()), lastCall: await lastCall(), storage: storageKind(), keyRequired: keyRequired() });
+  const res = json({
+    ...(await getAll()),
+    lastCall: await lastCall(),
+    storage: storageKind(),
+    keyRequired: keyRequired(),
+    // The caller already proved it knows the key (header or cookie). Giving it back lets
+    // an app that was connected by cookie alone build the Shortcut address.
+    journeyKey: keyRequired() ? process.env.JOURNEY_KEY : null,
+  });
   if (keyRequired()) res.headers.append('set-cookie', keyCookie(request));
   return res;
 }

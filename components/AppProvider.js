@@ -35,6 +35,12 @@ export function AppProvider({ children }) {
       if (res.status === 401) return setStatus('unauthorized');
       if (!res.ok) throw new Error(String(res.status));
       const json = await res.json();
+      if (json.journeyKey && json.journeyKey !== keyRef.current) {
+        keyRef.current = json.journeyKey;
+        setKeyState(json.journeyKey);
+        write(LS.key, json.journeyKey);
+      }
+      delete json.journeyKey; // not kept in the offline cache
       setData(json);
       setStatus('ok');
       write(LS.cache, JSON.stringify(json));

@@ -2,8 +2,8 @@
 // Step-by-step setup of the iPhone Shortcut + daily automation.
 // Keep in sync with docs/SHORTCUT.md.
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import { useApp } from '../../components/AppProvider.js';
+import { CopyBox, useShortcutUrl } from '../../components/ui.js';
 
 const STEPS = {
   en: [
@@ -27,10 +27,8 @@ const STEPS = {
 };
 
 export default function GuidePage() {
-  const { t, lang, key, me } = useApp();
-  const [origin, setOrigin] = useState('');
-  useEffect(() => setOrigin(location.origin), []);
-  const url = `${origin}/api/steps?key=${key || 'YOUR-KEY'}${me && me.id !== 'w1' ? `&walker=${me.id}` : ''}&format=text${lang === 'ru' ? '&lang=ru' : ''}&steps=`;
+  const { t, lang } = useApp();
+  const { url, masked } = useShortcutUrl();
 
   return (
     <div className="page guide">
@@ -39,7 +37,7 @@ export default function GuidePage() {
 
       <section className="card">
         <p className="label">{t('guideAddress')}</p>
-        <Copy text={url} masked={key ? url.replace(key, '••••••') : url} />
+        <CopyBox text={url} masked={masked} />
         <p className="muted small">{t('guideAddressNote')}</p>
       </section>
 
@@ -54,23 +52,6 @@ export default function GuidePage() {
           </li>
         ))}
       </ol>
-    </div>
-  );
-}
-
-function Copy({ text, masked }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className="copy">
-      <code>{masked}</code>
-      <button
-        className="btn small"
-        onClick={async () => {
-          try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
-        }}
-      >
-        {copied ? '✓' : 'Copy'}
-      </button>
     </div>
   );
 }
