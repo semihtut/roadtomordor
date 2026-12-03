@@ -40,16 +40,16 @@ function Journey() {
         <div className="pair">
           <div>
             <p className="label">{t('walked')}</p>
-            <p className="big">{fmtKm(lang, s.km)} <small>{t('km')}</small></p>
+            <p className="big">{fmtKm(lang, s.realKm)} <small>/ {fmtInt(lang, s.totalRealKm)} {t('km')}</small></p>
           </div>
           <div className="right">
-            <p className="label">{t('toMountDoom')}</p>
-            <p className="big">{fmtKm(lang, loc.kmLeft)} <small>{t('km')}</small></p>
+            <p className="label">{t('inMiddleEarth')}</p>
+            <p className="big">{fmtKm(lang, s.km)} <small>{t('km')}</small></p>
           </div>
         </div>
         <Progress value={loc.progress} />
         <p className="muted small center">{fmtInt(lang, s.totalSteps)} / {fmtInt(lang, s.totalStepsNeeded)} {t('stepsUnit')}</p>
-        <p className="muted small center">{t('onFeet', { km: fmtKm(lang, s.realKm), total: fmtInt(lang, s.totalRealKm) })}</p>
+        <p className="muted small center">{t('kmLeftLine', { km: fmtKm(lang, loc.kmLeft), scale: fmtKm(lang, s.scale) })}</p>
       </section>
 
       <section className="card">

@@ -33,8 +33,9 @@ Changing `stepLength` only changes how many steps make a km.
 
 ## What's shown where
 
-- **Middle-earth km:** "Walked", "To Mount Doom", next-stop distance, map position, journal km, arrival cards.
-- **Real km:** only the "≈ N of 920 km on your own feet" line.
+- **Real km** (what your feet did, 10,000 steps ≈ 7 km): "You walked" on the Journey screen, and first in the Shortcut reply.
+- **Middle-earth km** (real km × scale): "In Middle-earth", km to Mount Doom, next-stop distance, map position, journal km, arrival cards.
+- Always label which one you show. Owners compare "km" with their phone's walking distance.
 - **Steps** are always real steps. "≈ N steps" for a Middle-earth distance uses `stepsForMeKm()`.
 
 ## Frodo & Sam

@@ -17,6 +17,6 @@ test('translate fills placeholders', () => {
 
 test('shortcut message', () => {
   const s = summarize({ settings: {}, days: { '2026-12-01': { steps: 7143 } } }, '2026-12-01');
-  assert.match(shortcutMessage('en', [{ date: '2026-12-01', steps: 7143 }], s), /^Saved 7,143 steps\. You are at /);
+  assert.match(shortcutMessage('en', [{ date: '2026-12-01', steps: 7143 }], s), /^Saved 7,143 steps\. You have walked 5 km — that is 15\.6 km in Middle-earth\./);
   assert.match(shortcutMessage('ru', [{ date: '2026-12-01', steps: 7143 }], s), /^Сохранено: 7\s143 шагов/);
 });
