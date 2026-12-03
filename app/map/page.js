@@ -124,7 +124,10 @@ function MapView() {
           >
             <img src={MAP.src} alt="" draggable={false} />
             <svg viewBox={`0 0 ${MAP.width} ${MAP.height}`}>
-              <path d={ROAD} className="road" strokeWidth={3 * u} strokeDasharray={`${6 * u} ${6 * u}`} />
+              {/* Dark casing under each line keeps the route readable over the busy map. */}
+              <path d={ROAD} className="road-casing" strokeWidth={6 * u} />
+              <path d={ROAD} className="road" strokeWidth={2.6 * u} strokeDasharray={`${7 * u} ${6 * u}`} />
+              <path d={walkedPath(s.km)} className="walked-casing" strokeWidth={9 * u} />
               <path d={walkedPath(s.km)} className="walked" strokeWidth={4.5 * u} />
               {WAYPOINTS.map((w, i) => (
                 <g key={w.id}>
