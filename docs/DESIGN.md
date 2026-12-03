@@ -10,7 +10,7 @@ Dark & gold, like the map. A storybook at night, not a fitness dashboard.
 | `--ink2` | `#1f1a14` | inputs, tracks |
 | `--card` | `#2a231a` | cards |
 | `--line` | `#3a3024` | borders |
-| `--gold` / `--gold2` | `#e0bb62` / `#a8843a` | numbers, active, buttons, the walked road |
+| `--gold` / `--gold2` | `#e0bb62` / `#a8843a` | numbers, active, buttons, your marker on the map |
 | `--parch` | `#f1e4c6` | main text |
 | `--muted` | `#b3a58a` | secondary text |
 | `--red` | `#c8432f` | danger |
