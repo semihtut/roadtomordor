@@ -2,7 +2,7 @@
 // The one piece of client state: language, journey key, which walker this phone
 // belongs to, every walker's journey from the server (cached in localStorage for
 // offline use) and their summaries.
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { summarize, todayKey } from '../lib/journey.js';
 import { translate } from '../lib/i18n.js';
 import { WAYPOINTS } from '../content/route.js';
@@ -25,7 +25,10 @@ export function AppProvider({ children }) {
   const [arrival, setArrival] = useState(null); // waypoint index to celebrate
   const [today, setToday] = useState(todayKey());
 
-  const load = useCallback(async (k = key) => {
+  // Always the latest key, also inside listeners registered on first render
+  // (a stale key there made the app ask for it again after every reopen).
+  const keyRef = useRef('');
+  const load = useCallback(async (k = keyRef.current) => {
     setToday(todayKey());
     try {
       const res = await fetch('/api/journey', { headers: k ? { 'x-journey-key': k } : {}, cache: 'no-store' });
@@ -38,7 +41,7 @@ export function AppProvider({ children }) {
     } catch {
       setStatus(read(LS.cache) ? 'offline' : 'error');
     }
-  }, [key]);
+  }, []);
 
   // First run: language, key (?key= in the link wins), cached journey.
   useEffect(() => {
@@ -55,6 +58,7 @@ export function AppProvider({ children }) {
       url.searchParams.delete('key');
       history.replaceState(null, '', url.pathname + url.search);
     }
+    keyRef.current = k;
     setKeyState(k);
     // ?walker=w2 in the link: this phone belongs to that walker.
     const w = url.searchParams.get('walker') || read(LS.walker) || '';
@@ -69,7 +73,7 @@ export function AppProvider({ children }) {
     if (cached) try { const c = JSON.parse(cached); if (c.walkers) setData(c); } catch {}
     load(k);
 
-    const onVisible = () => document.visibilityState === 'visible' && load(k);
+    const onVisible = () => document.visibilityState === 'visible' && load();
     document.addEventListener('visibilitychange', onVisible);
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -117,6 +121,7 @@ export function AppProvider({ children }) {
   }, []);
 
   const setKey = useCallback(async (k) => {
+    keyRef.current = k;
     setKeyState(k);
     write(LS.key, k || null);
     await load(k);

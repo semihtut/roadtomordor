@@ -1,11 +1,13 @@
 // GET    /api/journey → { walkers: [{ id, name, settings, days }], storage, keyRequired }
 // DELETE /api/journey?walker=w2 → erases that walker's steps and settings (body: { confirm: "RESET" })
 import { getAll, resetJourney, storageKind } from '../../../lib/store.js';
-import { authorized, unauthorized, json, keyRequired, readBody, walkerOf, unknownWalker } from '../../../lib/api.js';
+import { authorized, unauthorized, json, keyRequired, keyCookie, readBody, walkerOf, unknownWalker } from '../../../lib/api.js';
 
 export async function GET(request) {
   if (!authorized(request)) return unauthorized();
-  return json({ ...(await getAll()), storage: storageKind(), keyRequired: keyRequired() });
+  const res = json({ ...(await getAll()), storage: storageKind(), keyRequired: keyRequired() });
+  if (keyRequired()) res.headers.append('set-cookie', keyCookie(request));
+  return res;
 }
 
 export async function DELETE(request) {
