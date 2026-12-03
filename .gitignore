@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.vercel
+.env*
+!.env.example
+# local journey data and debug renders
+.data/
+# raw, full-size art (large); optimized copies live in public/
+assets-src/
+npm-debug.log*
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo

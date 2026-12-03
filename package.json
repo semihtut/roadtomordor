@@ -1,0 +1,29 @@
+{
+  "name": "roadtomordor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Walk from the Shire to Mount Doom with your real iPhone steps.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/*.test.js",
+    "map:debug": "node scripts/map-debug.mjs",
+    "assets:optimize": "node scripts/optimize-assets.mjs",
+    "screens": "node scripts/screenshots.mjs"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.41.1",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "sharp": "^0.35.6"
+  },
+  "type": "module"
+}
