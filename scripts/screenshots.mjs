@@ -27,7 +27,16 @@ function sampleJourney() {
     days[date] = { steps: Math.max(1500, Math.round(7400 + wave)), source: i % 11 === 4 ? 'manual' : 'shortcut', at: `${date}T21:30:00.000Z` };
   }
   days[today].steps = 6120;
-  return { settings: { startDate: addDays(today, -(n - 1)) }, days };
+  // A second walker (e.g. a spouse) who started a bit later.
+  const days2 = {};
+  for (let i = 40; i >= 0; i--) days2[addDays(today, -i)] = { steps: 9800 + Math.round(Math.cos(i) * 2200), source: 'shortcut', at: new Date().toISOString() };
+  return {
+    walkers: [{ id: 'w1', name: 'Alex' }, { id: 'w2', name: 'Anna' }],
+    journeys: {
+      w1: { settings: { startDate: addDays(today, -(n - 1)) }, days },
+      w2: { settings: { startDate: addDays(today, -40) }, days: days2 },
+    },
+  };
 }
 
 function finishedJourney() {

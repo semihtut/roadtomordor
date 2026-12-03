@@ -74,6 +74,7 @@ function Journey() {
         </section>
       )}
 
+      <OthersLines />
       {settings.showFrodo && <FrodoLine />}
     </div>
   );
@@ -94,4 +95,24 @@ function FrodoLine() {
       </div>
     </section>
   );
+}
+
+function OthersLines() {
+  const { summary: s, others, t, lang, nameOf } = useApp();
+  return others.map(({ walker, summary: o }) => {
+    const name = nameOf(walker);
+    const diff = o.km - s.km;
+    const km = fmtKm(lang, Math.abs(diff));
+    const line = diff > 0.5 ? t('otherAhead', { name, km }) : diff < -0.5 ? t('otherBehind', { name, km }) : t('otherSame', { name });
+    const place = (o.loc.done || o.loc.t < 0.5 ? o.loc.current : o.loc.next).name[lang];
+    return (
+      <section key={walker.id} className="card frodo">
+        <span className="dot green" />
+        <div>
+          <p>{line}</p>
+          <p className="muted small">{t('otherAt', { place, steps: fmtInt(lang, o.todaySteps) })}</p>
+        </div>
+      </section>
+    );
+  });
 }

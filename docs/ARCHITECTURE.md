@@ -27,20 +27,27 @@ PWA (client) ──── GET /api/journey ────────────�
 ## Data
 
 ```js
+walkers: [{ id: 'w1', name }]          // w1 = the first walker = default when no walker is given
+// per walker:
 settings: { startDate, stepLength, dailyKm, showFrodo }
 days:     { 'YYYY-MM-DD': { steps, source: 'shortcut' | 'manual', at } }
 ```
 
-Redis keys: `rtm:days` (hash), `rtm:settings` (JSON string). A day is **replaced**,
+Redis keys: `rtm:walkers` (JSON), `rtm:w:<id>:days` (hash), `rtm:w:<id>:settings` (JSON).
+The pre-walkers keys `rtm:days` / `rtm:settings` are copied to `w1` on first read and kept as a backup. A day is **replaced**,
 never added to, so the Shortcut can safely resend the daily total.
 
 ## API (all need the journey key when `JOURNEY_KEY` is set)
+
+Steps, settings and reset take `?walker=<id>` (or `walker` in the body); without it they use the first walker.
 
 Key in `Authorization: Bearer …`, `x-journey-key`, or `?key=`.
 
 | Method | Path | Body / query | Returns |
 | --- | --- | --- | --- |
-| GET | `/api/journey` | | `{ settings, days, storage, keyRequired }` |
+| GET | `/api/journey` | | `{ walkers: [{ id, name, settings, days }], storage, keyRequired }` |
+| POST | `/api/walkers` | `{ name }` | `{ ok, walker }` |
+| PATCH | `/api/walkers` | `{ id, name }` | `{ ok, walker }` |
 | POST | `/api/steps` | `{steps, date?}` or `{days:[…]}`, `source?`; `?lang=ru` | `{ ok, totalSteps, km, kmLeft, place, message }` |
 | DELETE | `/api/steps?date=` | | `{ ok }` |
 | PATCH | `/api/settings` | any of the settings | `{ ok, settings }` |
@@ -48,7 +55,7 @@ Key in `Authorization: Bearer …`, `x-journey-key`, or `?key=`.
 
 ## Client
 
-`AppProvider` keeps language and key in `localStorage`, caches the last journey
+`AppProvider` keeps language, key and this phone's walker (`rtm-walker`; a `?walker=` link sets it) in `localStorage`, caches the last journey
 (`rtm-cache`) for offline use, refetches when the app becomes visible, and tracks the
 last place celebrated (`rtm-seen`) for arrival cards. Opening the app with `?key=…`
 stores the key and removes it from the URL. `public/sw.js` caches images and pages.

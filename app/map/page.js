@@ -18,7 +18,7 @@ export default function MapPage() {
 }
 
 function MapView() {
-  const { summary: s, t, lang } = useApp();
+  const { summary: s, others, nameOf, t, lang } = useApp();
   const box = useRef(null);
   const [size, setSize] = useState(null); // viewport size in px
   const [view, setView] = useState(null); // { scale, x, y }: map px offset at scale
@@ -146,6 +146,14 @@ function MapView() {
                   )}
                 </g>
               ))}
+              {others.map(({ walker, summary: o }) => (
+                <g key={walker.id}>
+                  <circle cx={o.loc.point.x} cy={o.loc.point.y} r={6.5 * u} className="other" strokeWidth={2 * u} />
+                  <text x={o.loc.point.x} y={o.loc.point.y - 11 * u} fontSize={12 * u} strokeWidth={3 * u} textAnchor="middle" className="label other-name">
+                    {nameOf(walker)}
+                  </text>
+                </g>
+              ))}
               {showFrodo && (
                 <g>
                   <circle cx={frodo.x} cy={frodo.y} r={6 * u} className="frodo" strokeWidth={2 * u} />
@@ -162,6 +170,7 @@ function MapView() {
         <h1 className="title small">{t('mapTitle')}</h1>
         <div className="legend">
           <span><i className="dot gold" />{t('you')}</span>
+          {others.map(({ walker }) => <span key={walker.id}><i className="dot green" />{nameOf(walker)}</span>)}
           {showFrodo && <span><i className="dot blue" />{t('frodo')}</span>}
         </div>
       </div>

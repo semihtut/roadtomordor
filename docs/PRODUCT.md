@@ -6,7 +6,8 @@ total; the app moves them along the road from Bag End to Mount Doom.
 
 ## Users
 
-One person (the owner), on an iPhone, using the app installed to the home screen (PWA).
+One household: the owner and, optionally, more walkers (e.g. a spouse), each on their own iPhone with the app on the home screen (PWA).
+Each walker has their own journey, settings and Shortcut. Everyone sees everyone else on the map (green markers) and on the Journey screen ("Anna is 12 km ahead of you").
 Languages: English and Russian (switch in Settings; default from the phone language).
 
 ## Screens
@@ -21,7 +22,7 @@ Languages: English and Russian (switch in Settings; default from the phone langu
 ## In scope / out of scope
 
 - In: one journey at a time, manual entry backup, offline viewing, bilingual text.
-- Out for now: several users, accounts, social features, the walk back home to the Shire (a possible "return journey" later), Android/Google Fit.
+- Out for now: separate logins (one shared journey key per household), social features beyond the household, the walk back home to the Shire (a possible "return journey" later), Android/Google Fit.
 
 ## Principles
 

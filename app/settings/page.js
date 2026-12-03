@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useApp } from '../../components/AppProvider.js';
 import { Gate, KeyForm } from '../../components/ui.js';
 import { fmtBig, fmtDate, fmtInt, fmtKm, fmtWhen } from '../../lib/i18n.js';
@@ -39,6 +39,8 @@ function Settings() {
         </div>
         <Link href="/guide" className="btn ghost wide">{t('howToShortcut')}</Link>
       </section>
+
+      <Walkers onError={setError} />
 
       <section className="card list">
         <Row label={t('language')}>
@@ -126,5 +128,78 @@ function NumberField({ value, suffix, onSave, ...props }) {
       />
       <small>{suffix}</small>
     </span>
+  );
+}
+
+function Walkers({ onError }) {
+  const { data, me, setWalker, nameOf, t, api, key } = useApp();
+  const [origin, setOrigin] = useState('');
+  useEffect(() => setOrigin(location.origin), []);
+  const walkers = data.walkers;
+  const linkFor = (w) => `${origin}/?key=${encodeURIComponent(key || '')}&walker=${w.id}`;
+
+  const add = async () => {
+    const name = prompt(t('addWalkerPrompt'));
+    if (!name?.trim()) return;
+    try { await api('POST', '/api/walkers', { name }, { forWalker: false }); } catch (e) { onError(e.message); }
+  };
+  const rename = async (name) => {
+    if (name.trim() === (me.name || '')) return;
+    try { await api('PATCH', '/api/walkers', { id: me.id, name }, { forWalker: false }); } catch (e) { onError(e.message); }
+  };
+
+  return (
+    <section className="card">
+      <h3>{t('walkersTitle')}</h3>
+      <div className="list flat">
+        {walkers.length > 1 && (
+          <div className="setting">
+            <span>{t('thisPhone')}</span>
+            <div className="seg">
+              {walkers.map((w) => (
+                <button key={w.id} className={w.id === me.id ? 'on' : ''} onClick={() => setWalker(w.id)}>{nameOf(w)}</button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="setting">
+          <span>{t('yourName')}</span>
+          <input
+            key={me.id}
+            className="name-input"
+            defaultValue={me.name}
+            placeholder={t('namePlaceholder')}
+            maxLength={30}
+            onBlur={(e) => rename(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+          />
+        </div>
+      </div>
+      {walkers.filter((w) => w.id !== me.id).map((w) => (
+        <div key={w.id} className="walker-link">
+          <p className="label">{t('setupLink', { name: nameOf(w) })}</p>
+          <CopyLink text={linkFor(w)} masked={key ? linkFor(w).replace(encodeURIComponent(key), '••••••') : linkFor(w)} />
+          <p className="muted small">{t('setupLinkNote', { name: nameOf(w) })}</p>
+        </div>
+      ))}
+      <button className="btn ghost wide" onClick={add}>+ {t('addWalker')}</button>
+    </section>
+  );
+}
+
+function CopyLink({ text, masked }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="copy">
+      <code>{masked}</code>
+      <button
+        className="btn small"
+        onClick={async () => {
+          try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
+        }}
+      >
+        {copied ? '✓' : 'Copy'}
+      </button>
+    </div>
   );
 }

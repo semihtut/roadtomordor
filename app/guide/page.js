@@ -27,10 +27,10 @@ const STEPS = {
 };
 
 export default function GuidePage() {
-  const { t, lang, key } = useApp();
+  const { t, lang, key, me } = useApp();
   const [origin, setOrigin] = useState('');
   useEffect(() => setOrigin(location.origin), []);
-  const url = `${origin}/api/steps?key=${key || 'YOUR-KEY'}&format=text${lang === 'ru' ? '&lang=ru' : ''}&steps=`;
+  const url = `${origin}/api/steps?key=${key || 'YOUR-KEY'}${me && me.id !== 'w1' ? `&walker=${me.id}` : ''}&format=text${lang === 'ru' ? '&lang=ru' : ''}&steps=`;
 
   return (
     <div className="page guide">
