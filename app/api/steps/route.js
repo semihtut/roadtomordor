@@ -1,5 +1,7 @@
 // POST /api/steps — called by the iPhone Shortcut (and by "Add steps by hand").
 //
+// Simplest (what the in-app guide teaches): POST /api/steps?key=<KEY>&format=text&steps=9432
+// (format=text → the reply is just the sentence for a notification)
 // Body: { "date": "2026-12-03", "steps": 9432 }            one day (date optional → today in JOURNEY_TZ)
 //    or { "days": [{ "date": "…", "steps": … }, …] }        several days at once
 // Each day's value REPLACES the stored one, so sending the daily total again is safe.
@@ -14,7 +16,9 @@ import { shortcutMessage } from '../../../lib/i18n.js';
 
 export async function POST(request) {
   if (!authorized(request)) return unauthorized();
-  const body = await readBody(request);
+  // Values in the address (?steps=8123&date=…) work too: the simplest Shortcut needs no body.
+  const query = Object.fromEntries(new URL(request.url).searchParams);
+  const body = { ...pick(query, ['steps', 'date', 'source']), ...(await readBody(request)) };
   const today = serverToday();
   let entries;
   try {
@@ -27,6 +31,9 @@ export async function POST(request) {
 
   const s = summarize(await getJourney(), today);
   const lang = new URL(request.url).searchParams.get('lang') === 'ru' ? 'ru' : 'en';
+  const message = shortcutMessage(lang, entries, s);
+  // ?format=text → just the sentence, so the Shortcut can show it as a notification as-is.
+  if (query.format === 'text') return new Response(message, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
   return json({
     ok: true,
     saved: entries.length,
@@ -34,7 +41,7 @@ export async function POST(request) {
     km: Math.round(s.km * 10) / 10,
     kmLeft: Math.round(s.loc.kmLeft * 10) / 10,
     place: s.loc.current.name[lang],
-    message: shortcutMessage(lang, entries, s),
+    message,
   });
 }
 
@@ -45,3 +52,5 @@ export async function DELETE(request) {
   await deleteDay(date);
   return json({ ok: true });
 }
+
+const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] != null && o[k] !== '').map((k) => [k, o[k]]));

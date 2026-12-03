@@ -3,16 +3,21 @@
 Why a Shortcut: a PWA can't read Apple Health, and an installed PWA doesn't share storage
 with Safari. So the phone pushes the step count to our server, and the app reads it from there.
 
-## The Shortcut ("Road to Mordor")
+## The Shortcut ("Road to Mordor"), 4 actions
 
-1. **Find Health Samples**: Type is Steps, Start Date is Today. With an Apple Watch, add *Source is <iPhone>* to avoid double counting.
+The in-app guide (`/guide`) shows the owner's address with the key filled in.
+
+1. **Find Health Samples**: Type is Steps, Start Date is Today. With an Apple Watch, add the filter *Source is <iPhone>* to avoid double counting.
 2. **Calculate Statistics**: Sum of Health Samples.
-3. **Get Contents of URL**
-   - URL: `https://<your-app>/api/steps` (add `?lang=ru` for Russian replies)
-   - Method: POST
-   - Header: `Authorization` = `Bearer <JOURNEY_KEY>`
-   - Request Body: JSON, `steps` (Number) = Statistics
-4. *(optional)* **Get Dictionary Value** `message` → **Show Notification**.
+3. **Get Contents of URL**, Method POST, no headers, no body:
+   `https://<app>/api/steps?key=<JOURNEY_KEY>&format=text&steps=<Statistics>`
+   (add `&lang=ru` for Russian). The `Statistics` variable is inserted at the end of the URL.
+4. **Show Notification** with *Contents of URL*. `format=text` makes the reply a single sentence.
+
+Action names differ by phone language and iOS version. Search by meaning if a name doesn't match.
+The step number may arrive formatted for the phone's locale ("9 432", "9.432", "9,432 steps"); `parseSteps` handles these.
+
+Advanced alternative: JSON body `{ "steps": … }` with header `Authorization: Bearer <JOURNEY_KEY>`.
 
 ## Automations
 

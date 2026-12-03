@@ -4,7 +4,7 @@ import {
   stepsToKm, kmToSteps, scaleFor, locate, summarize, frodoMiles, dayNumber, addDays, walkedPath, routePath, segments,
 } from '../lib/journey.js';
 import { WAYPOINTS, FRODO_TIMELINE, TOTAL_KM, MAP } from '../content/route.js';
-import { validateDays } from '../lib/validate.js';
+import { validateDays, parseSteps } from '../lib/validate.js';
 
 test('route data is consistent', () => {
   const ids = new Set();
@@ -105,6 +105,15 @@ test('summarize detects the finish', () => {
   assert.ok(s.loc.done);
   assert.equal(s.finishedOn, '2026-01-01');
   assert.equal(s.day, 1);
+});
+
+test('parseSteps reads numbers in any phone locale', () => {
+  for (const [input, want] of [
+    [9432, 9432], ['9432', 9432], ['9 432', 9432], ['9,432', 9432], ['9.432', 9432],
+    ['9432,0', 9432], ['9432.4', 9432], ['9.432,0', 9432], ['9,432.0', 9432],
+    ['9.432 adım', 9432], ['9,432 steps', 9432], ['12.345.678', 12345678], ['150', 150], ['1,5', 2],
+  ]) assert.equal(parseSteps(input), want, `parseSteps(${JSON.stringify(input)})`);
+  assert.ok(Number.isNaN(parseSteps('abc')));
 });
 
 test('validateDays accepts the Shortcut payloads', () => {
