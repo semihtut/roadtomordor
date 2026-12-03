@@ -1,6 +1,6 @@
 // POST /api/steps — called by the iPhone Shortcut (and by "Add steps by hand").
 //
-// Simplest (what the in-app guide teaches): POST /api/steps?key=<KEY>&format=text&steps=9432
+// Simplest (what the in-app guide teaches): GET or POST /api/steps?key=<KEY>&format=text&steps=9432
 // (format=text → the reply is just the sentence for a notification)
 // Body: { "date": "2026-12-03", "steps": 9432 }            one day (date optional → today in JOURNEY_TZ)
 //    or { "days": [{ "date": "…", "steps": … }, …] }        several days at once
@@ -47,6 +47,9 @@ export async function POST(request) {
     message,
   });
 }
+
+// Shortcuts sends GET unless "Method" is changed, so GET with ?steps= works exactly like POST.
+export const GET = POST;
 
 export async function DELETE(request) {
   if (!authorized(request)) return unauthorized();

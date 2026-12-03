@@ -9,7 +9,7 @@ The in-app guide (`/guide`) shows the owner's address with the key filled in.
 
 1. **Find Health Samples**: Type is Steps, Start Date is Today. With an Apple Watch, add the filter *Source is <iPhone>* to avoid double counting.
 2. **Calculate Statistics**: Sum of Health Samples.
-3. **Get Contents of URL**, Method POST, no headers, no body:
+3. **Get Contents of URL**, Method GET (the default) or POST, no headers, no body:
    `https://<app>/api/steps?key=<JOURNEY_KEY>&format=text&steps=<Statistics>`
    (add `&lang=ru` for Russian; every walker except the first adds `&walker=<id>`, and the in-app guide includes it). The `Statistics` variable is inserted at the end of the URL.
 4. **Show Notification** with *Contents of URL*. `format=text` makes the reply a single sentence.
