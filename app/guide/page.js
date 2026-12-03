@@ -8,21 +8,19 @@ import { CopyBox, useShortcutUrl } from '../../components/ui.js';
 const STEPS = {
   en: [
     ['Create the Shortcut', 'Open the Shortcuts app → tap + (top right) → tap the name at the top and call it “Road to Mordor”.'],
-    ['Find today’s steps', 'Tap “Add Action”, search for Find Health Samples and add it. Set: Type is Steps, Start Date is Today. Wear an Apple Watch too? Tap “Add Filter” → Source is your iPhone, so steps aren’t counted twice.'],
-    ['Add them up', 'Search for Calculate Statistics and add it. Change it so it says Sum of Health Samples (tap the word next to it if it shows Average).'],
-    ['Send them to the journey', 'Search for Get Contents of URL and add it. Tap the URL field and paste the address above. Then put the cursor at the very end of the address and tap Statistics in the bar above the keyboard, so the number is added after “steps=”.'],
+    ['Find today’s steps', 'Tap “Add Action”, search for Health Samples and add Find Health Samples. Set: Type is Steps, and add the filter Start Date is Today (important: without it you send all your steps ever). Wear an Apple Watch too? Add the filter Source is your iPhone, so steps aren’t counted twice.'],
+    ['Send them to the journey', 'Search for Get Contents of URL and add it. Tap the URL field and paste the address above. Put the cursor at the very end, after “steps=”, and tap Health Samples in the bar above the keyboard: a blue bubble appears. The server adds the samples up for you.'],
     ['See where you are', 'Search for Show Notification and add it. Tap its text and choose Contents of URL. Now tap ▶ at the bottom to test: you get a message saying how far you have walked.'],
     ['Run it every evening', 'Automation tab → + → Time of Day → 21:30, Daily → Next → choose “Road to Mordor” → set Run Immediately (turn off “Notify When Run”). Add a second one at 23:50 for late walks. Sending the same day again is safe: it replaces that day’s number.'],
-    ['Missed a day?', 'If the phone didn’t sync, add or fix the day in the Journal (tap the day → Edit).'],
+    ['Something wrong?', 'Settings → iPhone Shortcut shows exactly what the server received last time. Missed a day? Add or fix it in the Journal (tap the day → Edit).'],
   ],
   ru: [
     ['Создайте команду', 'Откройте приложение «Команды» → нажмите + (справа вверху) → нажмите на название и назовите «Дорога в Мордор».'],
-    ['Найдите шаги за сегодня', 'Нажмите «Добавить действие», найдите «Найти образцы Здоровья» и добавьте. Укажите: Тип — Шаги, Дата начала — Сегодня. Носите Apple Watch? «Добавить фильтр» → Источник — ваш iPhone, чтобы шаги не считались дважды.'],
-    ['Сложите их', 'Найдите «Вычислить статистику» и добавьте. Должно быть: Сумма образцов Здоровья (нажмите на слово рядом, если там «Среднее»).'],
-    ['Отправьте их в поход', 'Найдите «Получить содержимое URL» и добавьте. Нажмите на поле URL и вставьте адрес выше. Поставьте курсор в самый конец адреса и нажмите «Статистика» над клавиатурой, чтобы число добавилось после «steps=».'],
+    ['Найдите шаги за сегодня', 'Нажмите «Добавить действие», найдите «образцы Здоровья» и добавьте «Найти образцы Здоровья». Укажите: Тип — Шаги и добавьте фильтр Дата начала — Сегодня (важно: без него отправятся все ваши шаги за всё время). Носите Apple Watch? Добавьте фильтр Источник — ваш iPhone, чтобы шаги не считались дважды.'],
+    ['Отправьте их в поход', 'Найдите «Получить содержимое URL» и добавьте. Нажмите на поле URL и вставьте адрес выше. Поставьте курсор в самый конец, после «steps=», и нажмите «Образцы Здоровья» над клавиатурой — появится синий значок. Сервер сам сложит все образцы.'],
     ['Узнайте, где вы', 'Найдите «Показать уведомление» и добавьте. Нажмите на его текст и выберите «Содержимое URL». Нажмите ▶ внизу для проверки: придёт сообщение, сколько вы прошли.'],
     ['Запуск каждый вечер', 'Вкладка «Автоматизация» → + → Время суток → 21:30, Ежедневно → Далее → выберите «Дорога в Мордор» → «Запускать сразу» (выключите «Уведомлять при запуске»). Добавьте вторую на 23:50 для поздних прогулок. Повторная отправка безопасна: она заменяет число за день.'],
-    ['Пропустили день?', 'Если телефон не отправил шаги, добавьте или исправьте день в Дневнике (нажмите на день → Изменить).'],
+    ['Что-то не так?', 'Настройки → Команда iPhone показывают, что сервер получил в последний раз. Пропустили день? Добавьте или исправьте его в Дневнике (нажмите на день → Изменить).'],
   ],
 };
 

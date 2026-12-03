@@ -113,6 +113,8 @@ test('parseSteps reads numbers in any phone locale', () => {
     ['9432,0', 9432], ['9432.4', 9432], ['9.432,0', 9432], ['9,432.0', 9432],
     ['9.432 adım', 9432], ['9,432 steps', 9432], ['12.345.678', 12345678], ['150', 150], ['1,5', 2],
   ]) assert.equal(parseSteps(input), want, `parseSteps(${JSON.stringify(input)})`);
+  assert.equal(parseSteps('120\n3 400\n55'), 3575, 'list of samples, one per line');
+  assert.equal(parseSteps('1.234 adım\r\n766 adım\n'), 2000);
   assert.ok(Number.isNaN(parseSteps('abc')));
 });
 
