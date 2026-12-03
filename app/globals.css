@@ -138,7 +138,7 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color:
 .maplayer img, .maplayer svg { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
 /* Route colours: see docs/DESIGN.md. The map is full of thin gold lines, so the
    route uses its own colour and sits on a dark casing. */
-:root { --route-walked: #ff6b3d; --route-glow: #ff6b3d99; --route-rest: #f3ead2; }
+:root { --route-walked: #e8384f; --route-glow: #e8384f88; --route-rest: #f3ead2; }
 .road-casing, .walked-casing { fill: none; stroke: #0b0907; stroke-linecap: round; stroke-linejoin: round; }
 .road-casing { opacity: .55; }
 .walked-casing { opacity: .85; }

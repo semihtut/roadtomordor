@@ -15,7 +15,7 @@ Dark & gold, like the map. A storybook at night, not a fitness dashboard.
 | `--muted` | `#b3a58a` | secondary text |
 | `--red` | `#c8432f` | danger |
 | `--blue` | `#5b9be0` | Frodo & Sam |
-| `--route-walked` | `#ff6b3d` | the walked road on the map (ember; the map itself is full of gold lines) |
+| `--route-walked` | `#e8384f` | the walked road on the map (crimson; the map itself is full of gold lines) |
 | `--route-rest` | `#f3ead2` | the road still ahead (dashed) |
 
 Both route lines sit on a dark casing (`.road-casing`, `.walked-casing`) so they stay readable over the map.
