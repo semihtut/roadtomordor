@@ -31,8 +31,8 @@ function Journal() {
             <p className="big">{fmtInt(lang, s.weekSteps)} <small>{t('stepsUnit')}</small></p>
           </div>
           <div className="right">
-            <p className="label">{t('distance')}</p>
-            <p className="big">{fmtKm(lang, stepsToKm(s.weekSteps, s.settings.stepLength) * s.scale)} <small>{t('km')}</small></p>
+            <p className="label">{t('walked')}</p>
+            <p className="big">{fmtKm(lang, stepsToKm(s.weekSteps, s.settings.stepLength))} <small>{t('km')}</small></p>
           </div>
         </div>
         <div className="bars">
@@ -53,9 +53,12 @@ function Journal() {
       {s.history.length === 0 ? (
         <p className="muted center">{t('noHistory')}</p>
       ) : (
+        <>
+        <p className="muted small center">{t('tapToEdit')}</p>
         <ul className="days card">
-          {s.history.map((d) => <DayRow key={d.date} d={d} />)}
+          {s.history.map((d) => <DayRow key={`${d.date}-${d.steps}`} d={d} />)}
         </ul>
+        </>
       )}
     </div>
   );
@@ -63,10 +66,29 @@ function Journal() {
 
 function DayRow({ d }) {
   const { t, lang, api } = useApp();
-  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState('closed'); // closed | open | edit
+  const [steps, setSteps] = useState(String(d.steps));
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
   const w = WAYPOINTS[d.index];
+  const longDate = fmtDate(lang, d.date, { day: 'numeric', month: 'long' });
+
+  const save = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      await api('POST', '/api/steps', { date: d.date, steps, source: 'manual' });
+      setMode('closed');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
-    <li onClick={() => setOpen(!open)}>
+    <li onClick={() => mode !== 'edit' && setMode(mode === 'closed' ? 'open' : 'closed')}>
       <div className="day-main">
         <div>
           <p>{fmtDate(lang, d.date, { weekday: 'short', day: 'numeric', month: 'short' })}</p>
@@ -77,16 +99,33 @@ function DayRow({ d }) {
           <p className="muted small">{t(d.source === 'manual' ? 'viaManual' : 'viaShortcut')}</p>
         </div>
       </div>
-      {open && (
-        <button
-          className="btn danger small"
-          onClick={async (e) => {
-            e.stopPropagation();
-            if (confirm(`${t('delete')}: ${fmtDate(lang, d.date, { day: 'numeric', month: 'long' })}?`)) await api('DELETE', `/api/steps?date=${d.date}`);
-          }}
-        >
-          {t('delete')}
-        </button>
+
+      {mode === 'open' && (
+        <div className="row" onClick={(e) => e.stopPropagation()}>
+          <button
+            className="btn danger small"
+            onClick={async () => {
+              if (confirm(`${t('delete')}: ${longDate}?`)) await api('DELETE', `/api/steps?date=${d.date}`);
+            }}
+          >
+            {t('delete')}
+          </button>
+          <button className="btn small" onClick={() => { setSteps(String(d.steps)); setMode('edit'); }}>{t('edit')}</button>
+        </div>
+      )}
+
+      {mode === 'edit' && (
+        <form className="edit-day" onSubmit={save} onClick={(e) => e.stopPropagation()}>
+          <label>
+            {t('stepsOn', { date: longDate })}
+            <input autoFocus inputMode="numeric" pattern="[0-9 ,.]*" required value={steps} onChange={(e) => setSteps(e.target.value)} />
+          </label>
+          {error && <p className="error small">{error}</p>}
+          <div className="row">
+            <button type="button" className="btn ghost small" onClick={() => { setMode('closed'); setError(''); }}>{t('cancel')}</button>
+            <button type="submit" className="btn small" disabled={busy}>{t('save')}</button>
+          </div>
+        </form>
       )}
     </li>
   );

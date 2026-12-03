@@ -162,7 +162,7 @@ text.label.passed { fill: var(--gold); }
 .bar span { position: absolute; bottom: -20px; font-size: 11px; color: var(--muted); }
 .bar.today span { color: var(--gold); font-weight: 700; }
 .goal-line { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--gold2); margin-bottom: 20px; }
-.goal-line span { position: absolute; right: 0; top: -16px; font-size: 10px; color: var(--gold2); }
+.goal-line span { position: absolute; left: 0; top: -16px; background: var(--card); padding-right: 4px; font-size: 10px; color: var(--gold2); }
 .days { list-style: none; margin: 0; padding: 4px 16px; gap: 0; }
 .days li { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; cursor: pointer; }
 .days li:last-child { border-bottom: 0; }
@@ -186,3 +186,4 @@ text.label.passed { fill: var(--gold); }
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .steps li { flex-direction: row; gap: 12px; align-items: flex-start; }
 .num-badge { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #1b150c; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.edit-day { display: flex; flex-direction: column; gap: 8px; cursor: default; }
